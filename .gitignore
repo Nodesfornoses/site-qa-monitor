@@ -1,0 +1,7 @@
+# binaries / build output
+*.exe
+/sqam
+site-qa-monitor
+report.json
+err.txt
+coverage.out

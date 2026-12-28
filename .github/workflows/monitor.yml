@@ -1,0 +1,23 @@
+name: production-monitor
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+      - name: Run site QA monitor against live sites
+        run: go run . -sites-file sites.txt > report.json || true
+      - name: Show report
+        run: cat report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-qa-report
+          path: report.json
