@@ -86,4 +86,4 @@ docker run --rm site-qa-monitor -sites-file sites.txt
 
 ## Tech
 
-Go 1.25, Gin, gRPC-go, `net/http`, `context`, goroutine worker pool.
+Go 1.26, Gin, gRPC-go, `net/http`, `context`, goroutine worker pool.
