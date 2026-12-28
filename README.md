@@ -74,7 +74,7 @@ curl -s -X POST localhost:8080/api/check -H 'content-type: application/json' \
 ## CI / scheduled runs
 
 - `.github/workflows/ci.yml` — `go vet`, `go test ./...`, `go build`, Docker build.
-- `.github/workflows/monitor.yml` — runs the monitor every 30 minutes against
+- `.github/workflows/monitor.yml` — runs the monitor every 6 hours (`0 */6 * * *`) against
   `sites.txt` and uploads the JSON report as an artifact.
 
 ## Docker
